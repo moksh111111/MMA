@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Gang - Region X</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* الأساسيات */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* تدرج لوني أزرق غامق يليق بالشباب */
+            background: radial-gradient(circle at center, #0f2027, #203a43, #2c5364); 
+        }
+
+        /* خلفية الجزيئات (بديل القلوب) */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(0, 255, 255, 0.3);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        /* الفوتر الثابت في كل الصفحات */
+        .fixed-footer {
+            position: fixed;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            z-index: 100;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+            font-weight: bold;
+        }
+        
+        /* جعل الأسماء مميزة */
+        .highlight-name {
+            color: #00e5ff;
+            font-weight: 900;
+        }
+
+        /* تنسيق الصفحات */
+        .page {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            max-width: 500px;
+            text-align: center;
+            z-index: 10;
+            animation: zoomIn 0.6s ease-out;
+        }
+
+        .page.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        /* الكارت الزجاجي */
+        .glass-card {
+            background: rgba(16, 30, 40, 0.6); /* لون أغمق */
+            backdrop-filter: blur(12px);
+            padding: 40px 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(0, 255, 255, 0.15); /* حدود سماوية */
+            box-shadow: 0 0 40px rgba(0, 255, 255, 0.1);
+            width: 100%;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+            color: #00e5ff; /* لون سماوي */
+            text-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+            font-weight: 900;
+            font-size: 1.8rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #e0e0e0;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        /* حقول الإدخال */
+        input[type="password"] {
+            padding: 15px;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #00e5ff;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input[type="password"]:focus {
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+
+        /* الأزرار الرجولية */
+        .btn {
+            padding: 12px 40px;
+            background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+            color: white;
+            border: none;
+            border-radius: 5px; /* حواف أقل دائرية */
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 210, 255, 0.3);
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 210, 255, 0.6);
+        }
+
+        .error { color: #ff4444; font-size: 0.9rem; display: none; margin-top: 10px; font-weight: bold;}
+
+        @keyframes zoomIn {
+            from { opacity: 0; transform: translate(-50%, -45%) scale(0.9); }
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles-bg" id="particles-container"></div>
+
+    <div class="fixed-footer">
+        من <span class="highlight-name">moksh</span> الي <span class="highlight-name">EL_tywani</span> & <span class="highlight-name">AL_hata</span>
+    </div>
+
+    <div id="page1" class="page active">
+        <div class="glass-card">
+            <h2>⚠️ منطقة محظورة X</h2>
+            <p>ادخل كلمة المرور لدخول الي المنطقة x</p>
+            <input type="password" id="passwordInput" placeholder="أدخل الكود السري...">
+            <br>
+            <button class="btn" onclick="checkPassword()">دخول</button>
+            <p class="error" id="errorMsg">الباسورد غلط يا صاحبي! جرب تاني 🚫</p>
+        </div>
+    </div>
+
+    <div id="page2" class="page">
+        <div class="glass-card">
+            <h2>🔥 اخواتي 🔥</h2>
+            <p style="text-align: right; direction: rtl;">
+                بقالنا سنين مع بعض.. ضحكنا، زعلنا، اتخنقنا، هزرنا سوا.<br>
+                طول عمرنا كنا شلة واحدة، مفيش حاجة قدرت تفرقنا عن بعض.<br>
+                ساعات بنزعل من بعض.. بس عمر ما حاجة فرقتنا.طول عمرنا ضهر وسند لبعض وقت الشده وهنفضل طول عمرنا كدا 
+            </p>
+            <button class="btn" onclick="goToPage(3)">اضغط هنا x</button>
+        </div>
+    </div>
+
+    <div id="page3" class="page">
+        <div class="glass-card">
+            <h2 style="font-size: 3rem;">🤝</h2>
+            <p style="font-size: 1.3rem;">
+                شكرا لليوم الي كان سبب اننا نتجمع.
+                <br><br>
+                <span style="color: #00e5ff; font-weight: bold;">نصيحة:</span> متخلوش حاجة تبعدنا عن بعض.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function goToPage(pageNumber) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById('page' + pageNumber).classList.add('active');
+        }
+
+        function checkPassword() {
+            const input = document.getElementById('passwordInput').value;
+            const errorMsg = document.getElementById('errorMsg');
+            
+            // كلمة السر المطلوبة
+            if (input === 'mma') {
+                goToPage(2);
+            } else {
+                errorMsg.style.display = 'block';
+                const card = document.querySelector('#page1 .glass-card');
+                // حركة اهتزاز عند الخطأ
+                card.style.transform = 'translateX(10px)';
+                setTimeout(() => card.style.transform = 'translateX(0)', 100);
+            }
+        }
+
+        // إنشاء خلفية الجزيئات المضيئة
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 40; // عدد الجزيئات
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // خصائص عشوائية
+                const size = Math.random() * 15 + 2; // حجم بين 2 و 17
+                particle.style.width = size + 'px';
+                particle.style.height = size + 'px';
+                particle.style.left = Math.random() * 100 + 'vw';
+                particle.style.animationDuration = Math.random() * 10 + 5 + 's'; // سرعة
+                particle.style.opacity = Math.random() * 0.5;
+                
+                container.appendChild(particle);
+            }
+        }
+        createParticles();
+    </script>
+</body>
+</html>
